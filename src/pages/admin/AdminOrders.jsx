@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-
+import API from "../../api";
 export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
 
@@ -7,7 +7,7 @@ export default function AdminOrders() {
     const fetchOrders = async () => {
       try {
         const token = localStorage.getItem("token"); // Lấy token từ login
-        const res = await fetch("http://localhost:3000/orders", {
+        const res = await API.get(`${API}/orders`, {
           headers: {
             "Authorization": `Bearer ${token}`, // Gửi kèm để tránh 401
             "Content-Type": "application/json"

@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { 
-  LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, 
-  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer 
+import {
+  LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
+  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
 } from "recharts";
 
 export default function AdminDashboard() {
-  const [timeFilter, setTimeFilter] = useState("week"); 
-  const [isLoading, setIsLoading] = useState(true); 
+  const [timeFilter, setTimeFilter] = useState("week");
+  const [isLoading, setIsLoading] = useState(true);
   const [dashboardData, setDashboardData] = useState(null);
   const [error, setError] = useState(null); // 👈 THÊM: bắt lỗi thay vì crash trắng màn hình
 
@@ -16,7 +16,7 @@ export default function AdminDashboard() {
       setError(null); // reset lỗi mỗi lần fetch
       try {
         const token = localStorage.getItem("token");
-        
+
         const response = await fetch(`http://localhost:3000/dashboard?range=${timeFilter}`, {
           headers: {
             "Authorization": `Bearer ${token}`,

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-
-const API = "http://localhost:3000";
+import API from "../../api";
 
 export default function AdminUsers() {
   const [users, setUsers] = useState([]);
@@ -163,9 +162,8 @@ export default function AdminUsers() {
                 <td><span className="badge bg-secondary">{u.role}</span></td>
 
                 <td>
-                  <span className={`badge ${
-                    u.status === "active" ? "bg-success" : "bg-warning"
-                  }`}>
+                  <span className={`badge ${u.status === "active" ? "bg-success" : "bg-warning"
+                    }`}>
                     {u.status}
                   </span>
                 </td>
