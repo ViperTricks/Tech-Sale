@@ -13,13 +13,25 @@ export default function AdminDashboard() {
   useEffect(() => {
     const fetchRealData = async () => {
       setIsLoading(true);
-      setError(null); // reset lỗi mỗi lần fetch
+      setError(null);
       try {
-        const token = localStorage.getItem("token");
-        
+        // 👇 FIX CHÍNH: Quét tìm token thông minh & dọn dẹp rác 👇
+        let rawToken = localStorage.getItem("token") || localStorage.getItem("accessToken");
+        let token = rawToken;
+
+        // Nếu token bị lưu kèm dấu ngoặc kép (VD: "eyJhb...") thì gỡ ra
+        if (rawToken && rawToken.startsWith('"')) {
+          token = JSON.parse(rawToken);
+        }
+
+        if (!token) {
+          throw new Error("Không tìm thấy Token trong máy!");
+        }
+        // 👆 KẾT THÚC FIX 👆
+
         const response = await fetch(`http://localhost:3000/dashboard?range=${timeFilter}`, {
           headers: {
-            "Authorization": `Bearer ${token}`,
+            "Authorization": `Bearer ${token}`, // Giờ thì Token đã sạch sẽ và xịn
             "Content-Type": "application/json"
           }
         });
@@ -29,7 +41,6 @@ export default function AdminDashboard() {
           return;
         }
 
-        // 👈 THÊM: kiểm tra response.ok trước khi parse
         if (!response.ok) {
           const err = await response.json();
           throw new Error(err.detail || `Lỗi server: ${response.status}`);
@@ -39,7 +50,7 @@ export default function AdminDashboard() {
         setDashboardData(data);
       } catch (err) {
         console.error("Lỗi lấy dữ liệu thống kê:", err);
-        setError(err.message); // 👈 lưu lỗi để hiện thông báo, không crash
+        setError(err.message);
       } finally {
         setIsLoading(false);
       }
