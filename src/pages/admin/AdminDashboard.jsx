@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { 
-  LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, 
-  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer 
+import {
+  LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
+  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
 } from "recharts";
 
 export default function AdminDashboard() {
-  const [timeFilter, setTimeFilter] = useState("week"); 
-  const [isLoading, setIsLoading] = useState(true); 
+  const [timeFilter, setTimeFilter] = useState("week");
+  const [isLoading, setIsLoading] = useState(true);
   const [dashboardData, setDashboardData] = useState(null);
   const [error, setError] = useState(null); // 👈 THÊM: bắt lỗi thay vì crash trắng màn hình
 
@@ -15,19 +15,7 @@ export default function AdminDashboard() {
       setIsLoading(true);
       setError(null);
       try {
-        // 👇 FIX CHÍNH: Quét tìm token thông minh & dọn dẹp rác 👇
-        let rawToken = localStorage.getItem("token") || localStorage.getItem("accessToken");
-        let token = rawToken;
-
-        // Nếu token bị lưu kèm dấu ngoặc kép (VD: "eyJhb...") thì gỡ ra
-        if (rawToken && rawToken.startsWith('"')) {
-          token = JSON.parse(rawToken);
-        }
-
-        if (!token) {
-          throw new Error("Không tìm thấy Token trong máy!");
-        }
-        // 👆 KẾT THÚC FIX 👆
+        const token = localStorage.getItem("token");
 
         const response = await fetch(`http://localhost:3000/dashboard?range=${timeFilter}`, {
           headers: {
