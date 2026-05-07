@@ -1,3 +1,3 @@
-const API = "http://tech-sale-be.onrender.com";
+const API = "https://tech-sale-be.onrender.com";
 
 export default API;
